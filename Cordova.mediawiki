@@ -1,0 +1,87 @@
+=Installation=
+==Windows==
+===Node JS===
+Node JS permet d'installer cordova et d'accèder à sa CLI. 
+
+Installation : https://nodejs.org/en/ 
+===JAVA===
+ATTENTION, il est important de bien installer le '''jdk''' car le jre n'est pas assez complet.
+
+Une fois que vous avez décompressé votre jdk et ajouté dans votre dossier Java (le créer dans programmes files si il n'existe pas) vous pouvez l'ajouter au PATH (...\Java\jdk1.8.0_73\bin). Il faut aussi ajouter une nouvelle variable d'environnement JAVA_HOME (...\Java\jdk1.8.0_73). Vous pouvez alors vérifier son installation avec :
+ java --version
+ javac --version
+Installation : http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+
+===Android studio===
+Android studio est obligatoire pour avoir accès au '''sdk'''. Il peut être utilisé pour développer une partie native ou encore signer les APKs. Dans le cas de cordova il lui permet de build sous android.
+
+Encore une fois ajout dans le PATH de (...\AppData\Local\Android\sdk\platform-tools) et (...\AppData\Local\Android\sdk\tools) et pour vérifier :
+ adb version
+
+Installation : http://developer.android.com/sdk/installing/index.html
+===Apache Ant===
+Ici aussi ajout de apache au PATH (...\apache-ant-1.9.6\bin) et pour vérifier l'installation :
+ ant -version
+
+Installation : http://ant.apache.org/bindownload.cgi
+==Linux==
+Le guide est réalisé pour un système d'exploitation Ubuntu.
+Dans un premier temps, 
+==Global==
+Une fois que vous avez réalisé la partie Windows/Linux pouvez passer à la suite avec :
+ npm install -g cordova
+Et une dernière fois pour vérifier que tout est bien installé : 
+ cordova --version
+=Commande utile=
+==Nouveau projet==
+L'installation peut se faire dans n'importe quel dossier. Pour la création d'un dossier il faut donner un nom de domaine, par convention c'est le nom inversé que l'on donne. Par exemple deewapp.com donne com.deewapp.
+ cordova create newproject domaineinversé.newproject
+==Plateformes et plugins==
+Les plugins sont des composantes qui permettent à cordova de faire le lien entre la partie web et native. Par exemple en ajoutant le plugin camera vous pourrez utiliser l'appareil photo dans votre application. La plupart des plugins cordova sont nommés de la façon suivante : cordova-plugin-''nomplugin'' et s'utilise dans le répertoire projet :
+ cordova plugin add cordova-plugin-nomplugin
+ cordova plugin remove cordova-plugin-nomplugin
+Liste des plugins disponible : https://cordova.apache.org/docs/en/latest/. A noter, certains plugins sont réalisés en open source et ont souvent une page git hub, ils peuvent s'installer de la façon suivant :
+ cordova plugin add url-github 
+Vous pouvez voir la liste des plugins que vous avez installé avec :
+ cordova plugins
+
+Les plateformes sont les destinations de vos builds (android, ios, windowsphone).
+ cordova platforms add nom-platforms
+ cordova platforms remove nom-platforms
+Pour avoir la liste des plateforme installé :
+ cordova platform
+==Builds==
+===Debug===
+Pour build avec cordova il suffit d'utiliser la commande suivante :
+ cordova build
+Celle-ci fera un build de '''debug''' pour toute les plateformes que vous avez installé dans votre projet. C'est pourquoi on préfera les commandes :
+ cordova build nom-plateforme
+Lorsque vous voulez tester l'appli vous pouvez utiliser l'apk généré par un précédent build et l'installer sur votre smartphone (FASTIDIEUX) ou bien utiliser :
+ cordova run nom-plateforme 
+Cette commande effectuera un build dans un premier temps donc on peut se passer du cordova build, mais il y a alors un manque de visibilité en cas de problème.
+
+Pour '''Android''', il faut d'abord que votre smartphone soit bien connecté et qu'il accepte les sources debug sinon le build se fera sur un emulateur très très très lent ..... Avant de build sur votre smartphone vérifiez sa bonne connexion avec :
+ adb devices
+===Release===
+ATTENTION, c'est en release que les problèmes commencent. Android est très précautionneux au niveau de la sécurité et des certificats C'est pourquoi, pour tester votre application en release il faut la signer.
+
+(Avec IOS l'application doit aussi être signé, c'est même plus compliqué que pour Android. Cependant cela se fait dès le debug.)
+
+Pour soumettre une appli dans le store, passage obligé en release car seulement un build/APK en release et signé peut être accepté.
+
+Il faut donc créer un trousseau de clé, il est possible de le faire avec Android Studio. Un fichier clé ''.jks'' est alors créé, il faut le mettre à la base du projet. Il faut aussi créer un fichier build.json avec les mêmes informations que dans le fichier clé :
+ { 
+   "android": {
+     "release": {
+       "keystore": "nom-fichier.jks",
+       "storePassword": ".....",
+       "alias": ".....",
+       "password" : ".....",
+       "keystoreType": ""
+     }
+   }
+ }
+La commande de build créera automatiquement une apk signé et non signé :
+ cordova build --release
+Et si vous voulez run ce build c'est l'APK signé qui sera utilisé automatiquement avec :
+ cordova run nom-platforme --release

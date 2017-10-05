@@ -1,0 +1,50 @@
+=Installation=
+==Windows==
+===Ruby===
+Ruby permet de générer le code CSS de sencha. On peut par exemple voir ses modifications en temps réel gràce à :
+ Sencha app watch
+Il faut l'ajouter au PATH pour pouvoir l'utiliser. Vérifiez l'installation avec :
+ ruby -v
+Installation : http://rubyinstaller.org/downloads/
+===Sencha CMD===
+Pas besoin d'explication c'est plutôt explicit ... Ici l'ajout au PATH est automatique.
+
+Installation : https://www.sencha.com/products/extjs/cmd-download/
+===Sencha Touch===
+Dézipper l'archive dans Programmes. Puis faites une copie du dossier dézipé dans un dossier lib que vous aurez créé dans wamp. 
+
+Installation : https://www.sencha.com/products/touch/download/
+===Ext JS===
+La technologie utilisé dans l'appli est en réalité '''Ext JS'''. Sencha Touch datant de 2015, le rendue est vraiment obsolète et pourtant ils ont décidé d'arréter la mise de jour du modern toolkit Ext JS avec lequel elle est fusionné. C'est pourquoi, il faut d'abord chercher la dernière version de Ext JS avant de commencer un projet Sencha Touch.
+
+Cependant, Ext JS a une licence qui coûte extrêmement cher ... C'est pourquoi nous avons récupéré la version qui a la licence GPLv3, licence actuelle et seul version "free" diponible.
+
+Installation : https://www.sencha.com/legal/gpl/ 
+==Linux==
+Je laisse quelqu'un de compétent remplir cette partie ;)
+==Commandes utiles==
+===Création d’un projet===
+Pour que vous puissiez débugger l'appli il faudra l'utiliser la placer dans wamp\www, libre à vous donc de faire une copie de votre répertoire ou projet ou bien de travailler directement dedans.
+
+Pour créer le projet, il faut se placer dans …\Wamp\lib\SenchaTouch (SenchaTouch votre copie du dossier décompressé) :
+ sencha generate app nom-app repertoire-installation\nom-app 
+Vous pourrez tester votre nouveau projet sur http://localhost/nom-app (sans oublier de démarrer le serveur avant …)
+
+Pour ajouter cordova il faut maintenant vous placer dans le répertoire de votre projet : 
+ sencha cordova init com.mycompany.nom-app nom-app
+On retrouve ici le domaine inversé comme vu il a été vu dans précédemment [[Nouveau projet Cordova|https://github.com/Nataell/amapp/wiki/Cordova#Nouveau_projet]].
+
+Il faut maintenant choisir la plateforme sur laquelle vous allez travailler. Pour cela, dans le répertoire du projet il faut décommenter dans le fichier ''app.json'' la ligne platforms et choisir l’OS qui vous intéresse (en haut du fichier).
+===Commande de base===
+Pour build votre projet il faut se placer dans votre répertoire de projet :
+ sencha app build native
+Cette commande va générer le code pour cordova mais attention pas de run sur votre smartphone ici. Il faut voir [[Build cordova|https://github.com/Nataell/amapp/wiki/Cordova#Builds]].
+
+Pour éviter de perdre du temps, lorsque vous n'êtes pas sur du résultat de votre build vous pouvez regarder le fichier index.html de cordova. Si il ne se lance pas vous serez rapidement fixé.
+
+Pour générer une vue ou/et model vous devez donner obligatoirement des attributs. Pouvant être utile pour le model mais complètement inutile pour une vue (merci sencha), par convention vous donnerez '''patate:patate'''. Si vous ne donnez pas de type pour le model il sera de type ''auto'' et de type ''texfield'' dans une vue (en réalité une vue = form mais s'enregistre bien dans le dossier view, merci sencha ...) : 
+ sencha generate model nom-model attribut1:type,...,attributN:type
+ sencha generate form nom-vue elem1:type,...,elemN:type
+
+La génération d'un controller se fait de la façon suivante :
+ sencha generate controller nom-controller 

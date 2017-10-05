@@ -1,0 +1,33 @@
+Bienvenue sur le wiki de Deew'App !!
+
+Vous pourrez trouver dessus tout les renseignements nécessaires à la récupération des projets, leur installation ou encore leur fonctionnement.
+
+Vous aurez aussi accès à une documentation que "vous" devez mettre continuellement à jour !
+==Historique de Deew'App==
+'''Deew'App''' a été créé en juin 2017. 
+
+Initialement c'est en 2015/2016 que débute le premier projet (aujourd'hui Amm'App/Amm'Manager) '''Green'Ventory''', sur l'idée d'une application participative liée au développement durable. C'est dans le cours Innovation et Politique à l'ESIR (Nathalie Molines) que le projet est lancé avec comme partenariat ''Les jardins de Beaulieu'' un groupe de deuxième année (à l'époque) voulant proposer un local de vente de nourriture "bio". Le projet est cependant abandonné et repris par Mikaël ROPERS (l'un des fondateurs initial), Anthony LOHOU et Tristan LAURENT pour l'année 2016/2017.
+
+C'est donc durant 2016/2017 que le projet se défini clairement :
+*Proposition de recette participative.
+*Vente de fruits/légumes bio ainsi que de plats par des '''amap'''
+Avec d'une part l'application mobile et d'autre part le site web permettant la gestion des stocks pour les amaps.
+
+En mai 2017, un partenariat se crée avec '''Les fées de l'assiette''' renforçant l'identité du projet comme valorisant la "bonne bouffe". 
+
+Le projet bien ancré et l'idée de proposer une solution application mobile <--> site web, il est alors décidé de fonder une SAS pour Deew'App (Développement web et application) et de supprimer la formule Green'Ventory afin d'avoir des noms qui correspondent mieux, Amm'App, Amm'Manager.
+==Projets==
+===Amm'App===
+Développé sous Sencha touch/Ext JS et cordova, c'est une application mobile permettant le partage de recette ainsi que l'achat de fruits/légumes bio et de plats.
+
+A venir : avec '''Les fées de l'assiette''' gestion des aliments de saisons et conseils nutritionnels.
+
+Début de développement : septembre 2016.
+
+Fin de développement : . 
+===Amm'Manager===  
+Développé sous CodeIgniter avec MySQL, c'est un site web gérant les comptes des amap. Elles peuvent gérer leur stock ainsi que suivre le cours de leur vente. C'est directement lié à Amm'App.
+
+Début de développement : février 2017.
+
+Fin de développement : . 
